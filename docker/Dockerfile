@@ -14,7 +14,7 @@ RUN echo "ServerName localhost" >> /etc/apache2/apache2.conf \
   &&  mv composer.phar /usr/local/bin/composer \
   \
   &&  curl -sS https://get.symfony.com/cli/installer | bash \
-  &&  mv /root/.symfony5/bin/symfony /usr/local/bin \
+  &&  mv "$(ls /root/.config/symfony-cli/bin/symfony /root/.symfony5/bin/symfony 2>/dev/null | head -n1)" /usr/local/bin/symfony \
   \
   &&  docker-php-ext-configure \
   intl \
