@@ -8,15 +8,23 @@ services:
     volumes:
       - ./docker/vhosts:/etc/apache2/sites-enabled
       - ./:/var/www
+      # Caches persistants : évite de retélécharger les paquets composer/npm
+      # quand le conteneur est recréé (rebuild de l'image, docker compose down…)
+      - composer-cache:/var/cache/composer
+      - npm-cache:/var/cache/npm
     networks:
       - dev
     environment:
+      COMPOSER_CACHE_DIR: /var/cache/composer
+      npm_config_cache: /var/cache/npm
       MAILER_DSN: 'smtp://contact%40oasiskarurio.com:oasiskarurio@ssl0.ovh.net:465'
       ADMIN_EMAIL: "contact@oasiskarurio.com"
       MAILER_FROM_ADDRESS: "contact@oasiskarurio.com"
 
   db:
-    image: mysql
+    # Version figée : "mysql" (= latest) a sauté en 26.x, qui refuse de reprendre
+    # une base 9.x. Prod = 9.7 ; surcharger MYSQL_IMAGE_TAG dans le .env racine si besoin.
+    image: mysql:${MYSQL_IMAGE_TAG:-9.7}
     container_name: mysql_karukera
     restart: always
     volumes:
@@ -43,3 +51,5 @@ networks:
 
 volumes:
   db-data:
+  composer-cache:
+  npm-cache:
