@@ -17,7 +17,8 @@ services:
     environment:
       COMPOSER_CACHE_DIR: /var/cache/composer
       npm_config_cache: /var/cache/npm
-      MAILER_DSN: 'smtp://contact%40oasiskarurio.com:oasiskarurio@ssl0.ovh.net:465'
+      # Secret : défini dans le .env à la racine (non versionné), jamais ici
+      MAILER_DSN: ${MAILER_DSN:-null://null}
       ADMIN_EMAIL: "contact@oasiskarurio.com"
       MAILER_FROM_ADDRESS: "contact@oasiskarurio.com"
 
